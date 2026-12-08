@@ -470,6 +470,26 @@
       const code = (raw || "").trim();
       if (!code) return;
       if (scanTarget === "batch") { document.getElementById("fBatch").value = code; return; }
+      if (/^https?:\/\//i.test(code)) {
+        try {
+          const info = await api("/api/scan-url", "POST", { url: code });
+          if (info.found) {
+            const b = info.batchNo || code;
+            const found = window._meds.find(m => m.batchNo.toLowerCase() === b.toLowerCase());
+            if (found) {
+              document.getElementById("searchInput").value = b;
+              await loadMedicines();
+              alert(`Found: ${found.name}\nWhy taken: ${found.purpose}\nMfg: ${found.mfgDate}\nExp: ${found.expDate}\nStatus: ${found.statusMessage}`);
+              return;
+            }
+            openFormModal(null, {
+              name: info.name || "", batchNo: b, mfgDate: info.mfgDate || "", expDate: info.expDate || "",
+              note: "QR link details loaded automatically! Enter Quantity and tap Save."
+            });
+            return;
+          }
+        } catch (_) {}
+      }
 
       const parts = code.split("|");
       if (parts.length >= 2) {
