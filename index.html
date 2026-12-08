@@ -1,656 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#1e3a8a" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="icon" type="image/png" href="/icon-192.png" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
-    <title>Medicine Expiry Alert</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            background: #f1f5f9;
-            color: #0f172a;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .login-wrap {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .login-card {
-            width: 100%;
-            max-width: 380px;
-            background: #fff;
-            border-radius: 16px;
-            padding: 26px 24px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            text-align: center;
-        }
-
-        .app-logo {
-            width: 64px;
-            height: 64px;
-            border-radius: 16px;
-            margin-bottom: 10px;
-        }
-
-        .login-card h1 {
-            margin: 0 0 6px;
-            font-size: 22px;
-            color: #1e3a8a;
-        }
-
-        .login-card p {
-            margin: 0 0 18px;
-            font-size: 13px;
-            color: #64748b;
-        }
-
-        .auth-tabs {
-            display: flex;
-            background: #e2e8f0;
-            border-radius: 10px;
-            padding: 4px;
-            margin-bottom: 14px;
-        }
-
-        .auth-tab {
-            flex: 1;
-            text-align: center;
-            padding: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            border-radius: 8px;
-            cursor: pointer;
-            color: #475569;
-        }
-
-        .auth-tab.active {
-            background: #fff;
-            color: #1e3a8a;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-        }
-
-        label {
-            display: block;
-            text-align: left;
-            font-size: 12px;
-            font-weight: 600;
-            color: #334155;
-            margin: 10px 0 4px;
-        }
-
-        input {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 15px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #2563eb;
-        }
-
-        button {
-            border: none;
-            border-radius: 10px;
-            padding: 11px 14px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: #2563eb;
-            color: #fff;
-            width: 100%;
-            margin-top: 16px;
-        }
-
-        .btn-danger {
-            background: #dc2626;
-            color: #fff;
-        }
-
-        .btn-amber {
-            background: #f59e0b;
-            color: #fff;
-        }
-
-        .btn-teal {
-            background: #0d9488;
-            color: #fff;
-        }
-
-        .btn-outline {
-            background: #e2e8f0;
-            color: #1e293b;
-        }
-
-        .topbar {
-            background: #1e3a8a;
-            color: #fff;
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
-        .top-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .top-left img {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-        }
-
-        .topbar h2 {
-            margin: 0;
-            font-size: 16px;
-        }
-
-        .topbar small {
-            font-size: 12px;
-            opacity: 0.85;
-        }
-
-        .top-btns {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .install-btn {
-            background: #10b981;
-            color: #fff;
-            padding: 7px 10px;
-            font-size: 12px;
-            border-radius: 8px;
-        }
-
-        .logout-btn {
-            background: #ef4444;
-            color: #fff;
-            padding: 7px 11px;
-            font-size: 12px;
-            border-radius: 8px;
-        }
-
-        .container {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 14px;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .stat-box {
-            background: #fff;
-            padding: 10px 6px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-        }
-
-        .stat-num {
-            font-size: 18px;
-            font-weight: 800;
-        }
-
-        .stat-lbl {
-            font-size: 11px;
-            color: #64748b;
-        }
-
-        .c-total {
-            color: #1e3a8a;
-        }
-
-        .c-exp {
-            color: #dc2626;
-        }
-
-        .c-near {
-            color: #d97706;
-        }
-
-        .c-safe {
-            color: #16a34a;
-        }
-
-        .row-flex {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .actions {
-            display: flex;
-            gap: 8px;
-            margin: 10px 0 14px;
-        }
-
-        .actions button {
-            flex: 1;
-            margin: 0;
-            font-size: 13px;
-            padding: 10px 8px;
-        }
-
-        .med-card {
-            background: #fff;
-            border-radius: 14px;
-            padding: 14px;
-            margin-bottom: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
-
-        .med-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
-        }
-
-        .med-name {
-            font-size: 16px;
-            font-weight: 700;
-        }
-
-        .badge {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 8px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .badge-EXPIRED {
-            background: #fee2e2;
-            color: #b91c1c;
-        }
-
-        .badge-NEAR_EXPIRY {
-            background: #fef3c7;
-            color: #b45309;
-        }
-
-        .badge-SAFE {
-            background: #dcfce7;
-            color: #15803d;
-        }
-
-        .purpose-box {
-            margin-top: 8px;
-            background: #eff6ff;
-            color: #1e40af;
-            padding: 7px 10px;
-            border-radius: 8px;
-            font-size: 12.5px;
-            font-weight: 600;
-        }
-
-        .med-meta {
-            font-size: 13px;
-            color: #475569;
-            margin-top: 6px;
-            line-height: 1.5;
-        }
-
-        .card-btns {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .card-btns button {
-            padding: 7px 12px;
-            font-size: 12px;
-        }
-
-        .modal-bg {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 50;
-        }
-
-        .modal {
-            background: #fff;
-            width: 100%;
-            max-width: 420px;
-            border-radius: 16px;
-            padding: 20px;
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .modal h3 {
-            margin: 0 0 10px;
-            color: #1e3a8a;
-        }
-
-        .modal-btns {
-            display: flex;
-            gap: 8px;
-            margin-top: 16px;
-        }
-
-        .modal-btns button {
-            flex: 1;
-            margin: 0;
-        }
-
-        .error-msg {
-            color: #dc2626;
-            font-size: 13px;
-            margin-top: 8px;
-            min-height: 18px;
-            text-align: left;
-        }
-
-        .scan-box {
-            width: 100%;
-            border-radius: 12px;
-            background: #000;
-            overflow: hidden;
-            margin-top: 8px;
-        }
-
-        video {
-            width: 100%;
-            max-height: 260px;
-            display: block;
-            object-fit: cover;
-        }
-
-        pre {
-            white-space: pre-wrap;
-            font-size: 12px;
-            background: #f8fafc;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <title>Medicine Expiry Alert</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; }
+    .hidden { display: none !important; }
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { width: 100%; max-width: 380px; background: #fff; border-radius: 16px; padding: 26px 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); text-align: center; }
+    .app-logo { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 10px; }
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; color: #1e3a8a; }
+    .login-card p { margin: 0 0 18px; font-size: 13px; color: #64748b; }
+    .auth-tabs { display: flex; background: #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 14px; }
+    .auth-tab { flex: 1; text-align: center; padding: 8px; font-size: 13px; font-weight: 700; border-radius: 8px; cursor: pointer; color: #475569; }
+    .auth-tab.active { background: #fff; color: #1e3a8a; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    label { display: block; text-align: left; font-size: 12px; font-weight: 600; color: #334155; margin: 10px 0 4px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; }
+    input:focus { border-color: #2563eb; }
+    button { border: none; border-radius: 10px; padding: 11px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #fff; width: 100%; margin-top: 16px; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-amber { background: #f59e0b; color: #fff; }
+    .btn-teal { background: #0d9488; color: #fff; }
+    .btn-outline { background: #e2e8f0; color: #1e293b; }
+    .topbar { background: #1e3a8a; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    .top-left { display: flex; align-items: center; gap: 10px; }
+    .top-left img { width: 32px; height: 32px; border-radius: 8px; }
+    .topbar h2 { margin: 0; font-size: 16px; }
+    .topbar small { font-size: 12px; opacity: 0.85; }
+    .top-btns { display: flex; gap: 6px; align-items: center; }
+    .install-btn { background: #10b981; color: #fff; padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+    .logout-btn { background: #ef4444; color: #fff; padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: #fff; padding: 10px 6px; border-radius: 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .stat-num { font-size: 18px; font-weight: 800; }
+    .stat-lbl { font-size: 11px; color: #64748b; }
+    .c-total { color: #1e3a8a; } .c-exp { color: #dc2626; } .c-near { color: #d97706; } .c-safe { color: #16a34a; }
+    .row-flex { display: flex; gap: 8px; align-items: center; }
+    .actions { display: flex; gap: 8px; margin: 10px 0 14px; }
+    .actions button { flex: 1; margin: 0; font-size: 13px; padding: 10px 6px; }
+    .med-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .med-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .med-name { font-size: 16px; font-weight: 700; }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+    .badge-EXPIRED { background: #fee2e2; color: #b91c1c; }
+    .badge-NEAR_EXPIRY { background: #fef3c7; color: #b45309; }
+    .badge-SAFE { background: #dcfce7; color: #15803d; }
+    .purpose-box { margin-top: 8px; background: #eff6ff; color: #1e40af; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+    .med-meta { font-size: 13px; color: #475569; margin-top: 6px; line-height: 1.5; }
+    .card-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+    .card-btns button { padding: 7px 12px; font-size: 12px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 16px; padding: 20px; max-height: 92vh; overflow-y: auto; }
+    .modal h3 { margin: 0 0 10px; color: #1e3a8a; }
+    .modal-btns { display: flex; gap: 8px; margin-top: 16px; }
+    .modal-btns button { flex: 1; margin: 0; }
+    .error-msg { color: #dc2626; font-size: 13px; margin-top: 8px; min-height: 18px; text-align: left; }
+    .info-note { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 8px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 10px; text-align: left; }
+    .scan-box { width: 100%; border-radius: 12px; background: #000; overflow: hidden; margin-top: 8px; }
+    video { width: 100%; max-height: 240px; display: block; object-fit: cover; }
+    pre { white-space: pre-wrap; font-size: 12px; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0; }
+  </style>
 </head>
-
 <body>
-    <div id="loginPage" class="login-wrap">
-        <div class="login-card">
-            <img src="/icon-192.png" alt="Logo" class="app-logo" />
-            <h1>Medicine Alert</h1>
-            <p id="authSubtitle">Sign in to manage medicine inventory & expiry alerts</p>
-            <div class="auth-tabs">
-                <div id="tabLogin" class="auth-tab active" onclick="setAuthMode(false)">Login</div>
-                <div id="tabRegister" class="auth-tab" onclick="setAuthMode(true)">Create Account</div>
-            </div>
-            <label>Username</label><input id="loginUser" type="text" placeholder="Enter username" />
-            <label>Password</label><input id="loginPass" type="password" placeholder="Enter password" />
-            <div id="confirmPassWrap" class="hidden">
-                <label>Confirm Password</label><input id="loginConfirmPass" type="password"
-                    placeholder="Re-enter password" />
-            </div>
-            <div id="loginError" class="error-msg"></div>
-            <button id="authBtn" class="btn-primary" onclick="submitAuth()">Login</button>
-        </div>
+  <div id="loginPage" class="login-wrap">
+    <div class="login-card">
+      <img src="/icon-192.png" alt="Logo" class="app-logo" />
+      <h1>Medicine Alert</h1>
+      <p id="authSubtitle">Sign in to manage medicine inventory & expiry alerts</p>
+      <div class="auth-tabs">
+        <div id="tabLogin" class="auth-tab active" onclick="setAuthMode(false)">Login</div>
+        <div id="tabRegister" class="auth-tab" onclick="setAuthMode(true)">Create Account</div>
+      </div>
+      <label>Username</label><input id="loginUser" type="text" placeholder="Enter username" />
+      <label>Password</label><input id="loginPass" type="password" placeholder="Enter password" />
+      <div id="confirmPassWrap" class="hidden">
+        <label>Confirm Password</label><input id="loginConfirmPass" type="password" placeholder="Re-enter password" />
+      </div>
+      <div id="loginError" class="error-msg"></div>
+      <button id="authBtn" class="btn-primary" onclick="submitAuth()">Login</button>
     </div>
+  </div>
 
-    <div id="appPage" class="hidden">
-        <div class="topbar">
-            <div class="top-left">
-                <img src="/icon-192.png" alt="Icon" />
-                <div>
-                    <h2>Medicine Alert</h2><small id="userLabel">User</small>
-                </div>
-            </div>
-            <div class="top-btns">
-                <button id="installBtn" class="install-btn hidden" onclick="installApp()">Install</button>
-                <button class="logout-btn" onclick="logout()">Logout</button>
-            </div>
-        </div>
-        <div class="container">
-            <div class="stats">
-                <div class="stat-box">
-                    <div id="stTotal" class="stat-num c-total">0</div>
-                    <div class="stat-lbl">Total</div>
-                </div>
-                <div class="stat-box">
-                    <div id="stExp" class="stat-num c-exp">0</div>
-                    <div class="stat-lbl">Expired</div>
-                </div>
-                <div class="stat-box">
-                    <div id="stNear" class="stat-num c-near">0</div>
-                    <div class="stat-lbl">≤30 Days</div>
-                </div>
-                <div class="stat-box">
-                    <div id="stSafe" class="stat-num c-safe">0</div>
-                    <div class="stat-lbl">Safe</div>
-                </div>
-            </div>
-            <input id="searchInput" type="search" placeholder="🔍 Search name, batch, or why taken..."
-                oninput="loadMedicines()" />
-            <div class="actions">
-                <button class="btn-primary" onclick="openFormModal()">+ Add</button>
-                <button class="btn-teal" onclick="openScanner('search')">📷 Scan</button>
-                <button class="btn-amber" onclick="showAlertsModal()">Alerts</button>
-            </div>
-            <div id="medList"></div>
-        </div>
+  <div id="appPage" class="hidden">
+    <div class="topbar">
+      <div class="top-left">
+        <img src="/icon-192.png" alt="Icon" />
+        <div><h2>Medicine Alert</h2><small id="userLabel">User</small></div>
+      </div>
+      <div class="top-btns">
+        <button id="installBtn" class="install-btn hidden" onclick="installApp()">Install</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
     </div>
-
-    <div id="formModal" class="modal-bg hidden">
-        <div class="modal">
-            <h3 id="modalTitle">Add Medicine</h3>
-            <label>Medicine Name</label>
-            <input id="fName" type="text" placeholder="e.g. Paracetamol" oninput="autoFillPurpose()" />
-            <label>Why It Is Taken (Purpose)</label>
-            <input id="fPurpose" type="text" placeholder="Auto-fills or type usage..."
-                oninput="purposeTouched = true" />
-            <label>Batch No. / Barcode</label>
-            <div class="row-flex">
-                <input id="fBatch" type="text" placeholder="e.g. B101" style="flex:1;" />
-                <button id="scanBatchBtn" class="btn-teal" type="button" onclick="openScanner('batch')"
-                    style="padding:11px 12px;">📷</button>
-            </div>
-            <label>Quantity</label><input id="fQty" type="number" min="0" placeholder="e.g. 50" />
-            <label>Manufacture Date</label><input id="fMfg" type="date" />
-            <label>Expiry Date</label><input id="fExp" type="date" />
-            <div id="formError" class="error-msg"></div>
-            <div class="modal-btns">
-                <button class="btn-outline" onclick="closeFormModal()">Cancel</button>
-                <button class="btn-primary" onclick="saveMedicine()">Save</button>
-            </div>
-        </div>
+    <div class="container">
+      <div class="stats">
+        <div class="stat-box"><div id="stTotal" class="stat-num c-total">0</div><div class="stat-lbl">Total</div></div>
+        <div class="stat-box"><div id="stExp" class="stat-num c-exp">0</div><div class="stat-lbl">Expired</div></div>
+        <div class="stat-box"><div id="stNear" class="stat-num c-near">0</div><div class="stat-lbl">≤30 Days</div></div>
+        <div class="stat-box"><div id="stSafe" class="stat-num c-safe">0</div><div class="stat-lbl">Safe</div></div>
+      </div>
+      <input id="searchInput" type="search" placeholder="🔍 Search name, batch, or why taken..." oninput="loadMedicines()" />
+      <div class="actions">
+        <button class="btn-primary" onclick="openFormModal()">+ Add</button>
+        <button class="btn-teal" onclick="openScanner('search')">📷 Scan</button>
+        <button class="btn-amber" onclick="showAlertsModal()">Alerts</button>
+      </div>
+      <div id="medList"></div>
     </div>
+  </div>
 
-    <div id="scanModal" class="modal-bg hidden">
-        <div class="modal">
-            <h3>📷 Scan Medicine Barcode / QR</h3>
-            <p style="font-size:12px;color:#64748b;margin:0 0 8px;">Point your phone camera at the barcode or QR code.
-            </p>
-            <div class="scan-box">
-                <video id="scanVideo" autoplay playsinline muted></video>
-                <div id="qrReader" class="hidden"></div>
-            </div>
-            <div id="scanStatus" style="font-size:13px;color:#1e3a8a;margin-top:8px;font-weight:600;">Starting camera...
-            </div>
-            <div class="modal-btns"><button class="btn-outline" onclick="closeScanner()">Close Scanner</button></div>
-        </div>
+  <div id="formModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3 id="modalTitle">Add Medicine</h3>
+      <div id="scanInfoBox" class="info-note hidden"></div>
+      <label>Medicine Name</label>
+      <input id="fName" type="text" placeholder="e.g. Paracetamol" oninput="autoFillPurpose()" />
+      <label>Why It Is Taken (Purpose)</label>
+      <input id="fPurpose" type="text" placeholder="Auto-fills or type usage..." oninput="purposeTouched = true" />
+      <label>Batch No.</label>
+      <div class="row-flex">
+        <input id="fBatch" type="text" placeholder="e.g. B101" style="flex:1;" />
+        <button id="scanBatchBtn" class="btn-teal" type="button" onclick="openScanner('batch')" style="padding:11px 12px;">📷</button>
+      </div>
+      <label>Quantity</label><input id="fQty" type="number" min="0" placeholder="e.g. 50" />
+      <label>Manufacture Date</label><input id="fMfg" type="date" />
+      <label>Expiry Date</label><input id="fExp" type="date" />
+      <div id="formError" class="error-msg"></div>
+      <div class="modal-btns">
+        <button class="btn-outline" onclick="closeFormModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveMedicine()">Save</button>
+      </div>
     </div>
+  </div>
 
-    <div id="alertModal" class="modal-bg hidden">
-        <div class="modal">
-            <h3>Expiry Alert Report</h3>
-            <pre id="alertReportText"></pre>
-            <div class="modal-btns"><button class="btn-primary"
-                    onclick="document.getElementById('alertModal').classList.add('hidden')">Close</button></div>
-        </div>
+  <div id="scanModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3>📷 Scan Medicine Strip / QR</h3>
+      <p style="font-size:12px;color:#64748b;margin:0 0 8px;">To read <b>Tablet Name, Mfg Date &amp; Expiry Date</b> from the strip, tap <b>📸 Scan Tablet Strip Photo</b> below!</p>
+      <input id="ocrFileInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="runStripOCR(event)" />
+      <button class="btn-primary" type="button" onclick="document.getElementById('ocrFileInput').click()" style="margin-top:4px;margin-bottom:10px;background:#0d9488;">📸 Scan Tablet Strip Photo (Name + Mfg + Exp)</button>
+      <div class="scan-box">
+        <video id="scanVideo" autoplay playsinline muted></video>
+        <div id="qrReader" class="hidden"></div>
+      </div>
+      <div id="scanStatus" style="font-size:13px;color:#1e3a8a;margin-top:8px;font-weight:600;">Starting camera for QR/Barcode...</div>
+      <div class="modal-btns"><button class="btn-outline" onclick="closeScanner()">Close</button></div>
     </div>
+  </div>
 
-    <script>
-        if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => { });
+  <div id="alertModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3>Expiry Alert Report</h3>
+      <pre id="alertReportText"></pre>
+      <div class="modal-btns"><button class="btn-primary" onclick="document.getElementById('alertModal').classList.add('hidden')">Close</button></div>
+    </div>
+  </div>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 
-        let deferredPrompt = null;
-        window.addEventListener("beforeinstallprompt", e => {
-            e.preventDefault();
-            deferredPrompt = e;
-            document.getElementById("installBtn").classList.remove("hidden");
-        });
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault(); deferredPrompt = e;
+      document.getElementById("installBtn").classList.remove("hidden");
+    });
 
-        async function installApp() {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            await deferredPrompt.userChoice;
-            deferredPrompt = null;
-            document.getElementById("installBtn").classList.add("hidden");
-        }
+    async function installApp() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("installBtn").classList.add("hidden");
+    }
 
-        let editingBatch = null, refreshTimer = null, isRegisterMode = false, purposeTouched = false;
-        let scanStream = null, scanTimer = null, scanTarget = "search", html5Scanner = null;
-        window._meds = [];
-        function getToken() { return localStorage.getItem("med_token"); }
+    let editingBatch = null, refreshTimer = null, isRegisterMode = false, purposeTouched = false;
+    let scanStream = null, scanTimer = null, scanTarget = "search", html5Scanner = null;
+    window._meds = [];
+    function getToken() { return localStorage.getItem("med_token"); }
 
-        function detectPurposeJS(name) {
-            const n = (name || "").toLowerCase();
-            if (!n.trim()) return "";
-            if (n.includes("paracetamol") || n.includes("dolo") || n.includes("crocin") || n.includes("calpol")) return "Fever & mild-to-moderate pain relief";
-            if (n.includes("amoxicillin") || n.includes("augmentin") || n.includes("azith") || n.includes("cefixime") || n.includes("cipro")) return "Antibiotic — treats bacterial infections";
-            if (n.includes("ibuprofen") || n.includes("combiflam") || n.includes("diclofenac") || n.includes("aceclofenac")) return "Pain, swelling & inflammation relief";
-            if (n.includes("cetirizine") || n.includes("allegra") || n.includes("levocet") || n.includes("loratadine")) return "Allergy, cold, sneezing & itching relief";
-            if (n.includes("pantoprazole") || n.includes("omeprazole") || n.includes("pan-d") || n.includes("rantac") || n.includes("gelusil")) return "Acidity, heartburn & stomach ulcer relief";
-            if (n.includes("metformin") || n.includes("glimepiride") || n.includes("glycomet")) return "Diabetes — controls blood sugar levels";
-            if (n.includes("amlodipine") || n.includes("telmisartan") || n.includes("losartan") || n.includes("atorvastatin")) return "Blood pressure / cholesterol heart care";
-            if (n.includes("montelukast") || n.includes("asthalin") || n.includes("cough") || n.includes("ambroxol")) return "Cough, asthma & breathing relief";
-            if (n.includes("ondansetron") || n.includes("domperidone") || n.includes("ors") || n.includes("loperamide")) return "Nausea, vomiting, diarrhea & hydration";
-            if (n.includes("vitamin") || n.includes("zinc") || n.includes("calcium") || n.includes("iron") || n.includes("folic")) return "Nutritional supplement & immunity support";
-            return "General prescribed medication";
-        }
+    const KNOWN_MEDS = [
+      ["paracetamol","Fever & mild-to-moderate pain relief"],["dolo","Fever & mild-to-moderate pain relief"],
+      ["crocin","Fever & mild-to-moderate pain relief"],["calpol","Fever & mild-to-moderate pain relief"],
+      ["amoxicillin","Antibiotic — treats bacterial infections"],["augmentin","Antibiotic — treats bacterial infections"],
+      ["azith","Antibiotic — treats bacterial infections"],["cefixime","Antibiotic — treats bacterial infections"],
+      ["cipro","Antibiotic — treats bacterial infections"],["ibuprofen","Pain, swelling & inflammation relief"],
+      ["combiflam","Pain, swelling & inflammation relief"],["diclofenac","Pain, swelling & inflammation relief"],
+      ["aceclofenac","Pain, swelling & inflammation relief"],["meftal","Pain & menstrual/abdominal cramp relief"],
+      ["cetirizine","Allergy, cold, sneezing & itching relief"],["allegra","Allergy, cold, sneezing & itching relief"],
+      ["levocet","Allergy, cold, sneezing & itching relief"],["loratadine","Allergy, cold, sneezing & itching relief"],
+      ["pantoprazole","Acidity, heartburn & stomach ulcer relief"],["omeprazole","Acidity, heartburn & stomach ulcer relief"],
+      ["pan-d","Acidity, gas & reflux relief"],["omez","Acidity, heartburn & stomach ulcer relief"],
+      ["rantac","Acidity & heartburn relief"],["gelusil","Acidity, gas & indigestion relief"],
+      ["digene","Acidity, gas & indigestion relief"],["metformin","Diabetes — controls blood sugar levels"],
+      ["glimepiride","Diabetes — controls blood sugar levels"],["glycomet","Diabetes — controls blood sugar levels"],
+      ["amlodipine","Blood pressure / heart care"],["telmisartan","Blood pressure / heart care"],
+      ["losartan","Blood pressure / heart care"],["atorvastatin","Cholesterol & heart care"],
+      ["rosuvastatin","Cholesterol & heart care"],["ecosprin","Blood thinner / heart protection"],
+      ["montelukast","Asthma, allergy & breathing relief"],["asthalin","Asthma & breathing relief"],
+      ["ambroxol","Cough & mucus relief"],["sinarest","Cold, blocked nose & fever relief"],
+      ["ondansetron","Nausea & vomiting relief"],["domperidone","Nausea, vomiting & bloating relief"],
+      ["loperamide","Diarrhea relief"],["ors","Hydration & electrolyte replacement"],
+      ["vitamin","Nutritional supplement & immunity support"],["shelcal","Calcium & bone strength supplement"],
+      ["becosules","Vitamin B-complex & immunity supplement"],["neurobion","Nerve health & Vitamin B supplement"],
+      ["zinc","Immunity & nutritional supplement"],["calcium","Bone strength supplement"],
+      ["iron","Anemia & hemoglobin support"],["folic","Vitamin & blood health support"],
+      ["thyronorm","Thyroid hormone balance"],["saridon","Headache & pain relief"],["disprin","Pain & fever relief"]
+    ];
 
-        function autoFillPurpose() {
-            if (!purposeTouched) document.getElementById("fPurpose").value = detectPurposeJS(document.getElementById("fName").value);
-        }
+    function detectPurposeJS(name) {
+      const n = (name || "").toLowerCase();
+      if (!n.trim()) return "";
+      for (const [key, val] of KNOWN_MEDS) if (n.includes(key)) return val;
+      return "General prescribed medication";
+    }
 
-        async function api(url, method = "GET", params = null) {
-            const headers = {};
-            const token = getToken();
-            if (token) headers["Authorization"] = "Bearer " + token;
-            const opts = { method, headers };
-            if (params) {
-                headers["Content-Type"] = "application/x-www-form-urlencoded";
-                opts.body = new URLSearchParams(params).toString();
-            }
-            const res = await fetch(url, opts);
-            const data = await res.json();
-            if (res.status === 401 && url !== "/api/login" && url !== "/api/register") { forceLogoutUI(); throw new Error("Session expired"); }
-            if (!res.ok) throw new Error(data.error || "Request failed");
-            return data;
-        }
+    function autoFillPurpose() {
+      if (!purposeTouched) document.getElementById("fPurpose").value = detectPurposeJS(document.getElementById("fName").value);
+    }
 
-        function setAuthMode(registerMode) {
-            isRegisterMode = registerMode;
-            document.getElementById("loginError").textContent = "";
-            document.getElementById("tabLogin").classList.toggle("active", !registerMode);
-            document.getElementById("tabRegister").classList.toggle("active", registerMode);
-            document.getElementById("authSubtitle").textContent = registerMode
-                ? "Create your account to access medicine alerts"
-                : "Sign in to manage medicine inventory & expiry alerts";
-            document.getElementById("confirmPassWrap").classList.toggle("hidden", !registerMode);
-            document.getElementById("authBtn").textContent = registerMode ? "Create Account" : "Login";
-        }
+    async function api(url, method = "GET", params = null) {
+      const headers = {};
+      const token = getToken();
+      if (token) headers["Authorization"] = "Bearer " + token;
+      const opts = { method, headers };
+      if (params) {
+        headers["Content-Type"] = "application/x-www-form-urlencoded";
+        opts.body = new URLSearchParams(params).toString();
+      }
+      const res = await fetch(url, opts);
+      const data = await res.json();
+      if (res.status === 401 && url !== "/api/login" && url !== "/api/register") { forceLogoutUI(); throw new Error("Session expired"); }
+      if (!res.ok) throw new Error(data.error || "Request failed");
+      return data;
+    }
 
-        async function submitAuth() {
-            const username = document.getElementById("loginUser").value.trim();
-            const password = document.getElementById("loginPass").value.trim();
-            const confirmPass = document.getElementById("loginConfirmPass").value.trim();
-            const errEl = document.getElementById("loginError");
-            errEl.textContent = "";
-            if (isRegisterMode && password !== confirmPass) { errEl.textContent = "Passwords do not match."; return; }
-            try {
-                const data = await api(isRegisterMode ? "/api/register" : "/api/login", "POST", { username, password });
-                localStorage.setItem("med_token", data.token);
-                localStorage.setItem("med_user", data.username);
-                showApp(true);
-            } catch (e) { errEl.textContent = e.message; }
-        }
+    function setAuthMode(registerMode) {
+      isRegisterMode = registerMode;
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("tabLogin").classList.toggle("active", !registerMode);
+      document.getElementById("tabRegister").classList.toggle("active", registerMode);
+      document.getElementById("authSubtitle").textContent = registerMode
+        ? "Create your account to access medicine alerts"
+        : "Sign in to manage medicine inventory & expiry alerts";
+      document.getElementById("confirmPassWrap").classList.toggle("hidden", !registerMode);
+      document.getElementById("authBtn").textContent = registerMode ? "Create Account" : "Login";
+    }
 
-        async function logout() {
-            if (!confirm("Are you sure you want to logout?")) return;
-            try { await api("/api/logout", "POST", {}); } catch (_) { }
-            forceLogoutUI();
-        }
+    async function submitAuth() {
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+      const confirmPass = document.getElementById("loginConfirmPass").value.trim();
+      const errEl = document.getElementById("loginError");
+      errEl.textContent = "";
+      if (isRegisterMode && password !== confirmPass) { errEl.textContent = "Passwords do not match."; return; }
+      try {
+        const data = await api(isRegisterMode ? "/api/register" : "/api/login", "POST", { username, password });
+        localStorage.setItem("med_token", data.token);
+        localStorage.setItem("med_user", data.username);
+        showApp(true);
+      } catch (e) { errEl.textContent = e.message; }
+    }
 
-        function forceLogoutUI() {
-            localStorage.removeItem("med_token"); localStorage.removeItem("med_user");
-            if (refreshTimer) clearInterval(refreshTimer);
-            setAuthMode(false);
-            document.getElementById("appPage").classList.add("hidden");
-            document.getElementById("loginPage").classList.remove("hidden");
-            document.getElementById("loginPass").value = "";
-            document.getElementById("loginConfirmPass").value = "";
-        }
+    async function logout() {
+      if (!confirm("Are you sure you want to logout?")) return;
+      try { await api("/api/logout", "POST", {}); } catch (_) {}
+      forceLogoutUI();
+    }
 
-        async function showApp(showStartupAlert = false) {
-            document.getElementById("loginPage").classList.add("hidden");
-            document.getElementById("appPage").classList.remove("hidden");
-            document.getElementById("userLabel").textContent = "User: " + (localStorage.getItem("med_user") || "");
-            const summary = await loadMedicines();
-            if (showStartupAlert && summary && (summary.expired > 0 || summary.nearExpiry > 0))
-                alert(`Attention: You have ${summary.expired} EXPIRED and ${summary.nearExpiry} NEAR EXPIRY medicine(s)!`);
-            if (refreshTimer) clearInterval(refreshTimer);
-            refreshTimer = setInterval(loadMedicines, 60000);
-        }
+    function forceLogoutUI() {
+      localStorage.removeItem("med_token"); localStorage.removeItem("med_user");
+      if (refreshTimer) clearInterval(refreshTimer);
+      setAuthMode(false);
+      document.getElementById("appPage").classList.add("hidden");
+      document.getElementById("loginPage").classList.remove("hidden");
+      document.getElementById("loginPass").value = "";
+      document.getElementById("loginConfirmPass").value = "";
+    }
 
-        async function loadMedicines() {
-            const q = document.getElementById("searchInput").value.trim();
-            const data = await api("/api/medicines?q=" + encodeURIComponent(q));
-            window._meds = data.medicines;
-            document.getElementById("stTotal").textContent = data.summary.total;
-            document.getElementById("stExp").textContent = data.summary.expired;
-            document.getElementById("stNear").textContent = data.summary.nearExpiry;
-            document.getElementById("stSafe").textContent = data.summary.safe;
-            const listEl = document.getElementById("medList");
-            if (data.medicines.length === 0) {
-                listEl.innerHTML = `<div class="med-card" style="text-align:center;color:#64748b;">No medicines found. Tap "+ Add" or "📷 Scan" to start.</div>`;
-                return data.summary;
-            }
-            listEl.innerHTML = data.medicines.map((m, i) => `
+    async function showApp(showStartupAlert = false) {
+      document.getElementById("loginPage").classList.add("hidden");
+      document.getElementById("appPage").classList.remove("hidden");
+      document.getElementById("userLabel").textContent = "User: " + (localStorage.getItem("med_user") || "");
+      const summary = await loadMedicines();
+      if (showStartupAlert && summary && (summary.expired > 0 || summary.nearExpiry > 0))
+        alert(`Attention: You have ${summary.expired} EXPIRED and ${summary.nearExpiry} NEAR EXPIRY medicine(s)!`);
+      if (refreshTimer) clearInterval(refreshTimer);
+      refreshTimer = setInterval(loadMedicines, 60000);
+    }
+
+    async function loadMedicines() {
+      const q = document.getElementById("searchInput").value.trim();
+      const data = await api("/api/medicines?q=" + encodeURIComponent(q));
+      window._meds = data.medicines;
+      document.getElementById("stTotal").textContent = data.summary.total;
+      document.getElementById("stExp").textContent = data.summary.expired;
+      document.getElementById("stNear").textContent = data.summary.nearExpiry;
+      document.getElementById("stSafe").textContent = data.summary.safe;
+      const listEl = document.getElementById("medList");
+      if (data.medicines.length === 0) {
+        listEl.innerHTML = `<div class="med-card" style="text-align:center;color:#64748b;">No medicines found. Tap "+ Add" or "📷 Scan" to start.</div>`;
+        return data.summary;
+      }
+      listEl.innerHTML = data.medicines.map((m, i) => `
         <div class="med-card">
           <div class="med-head">
             <div class="med-name">${esc(m.name)}</div>
@@ -663,157 +322,318 @@
             <button class="btn-danger" onclick="deleteMed(${i})">Delete</button>
           </div>
         </div>`).join("");
-            return data.summary;
-        }
+      return data.summary;
+    }
 
-        function openFormModal(med = null, prefillBatch = "") {
-            editingBatch = med ? med.batchNo : null;
-            purposeTouched = !!med;
-            document.getElementById("modalTitle").textContent = med ? "Update Medicine" : "Add Medicine";
-            document.getElementById("fName").value = med ? med.name : "";
-            document.getElementById("fPurpose").value = med ? (med.purpose || "") : "";
-            document.getElementById("fBatch").value = med ? med.batchNo : prefillBatch;
-            document.getElementById("fBatch").disabled = !!med;
-            document.getElementById("scanBatchBtn").classList.toggle("hidden", !!med);
-            document.getElementById("fQty").value = med ? med.quantity : "";
-            document.getElementById("fMfg").value = med ? med.mfgDate : new Date().toISOString().slice(0, 10);
-            document.getElementById("fExp").value = med ? med.expDate : "";
-            document.getElementById("formError").textContent = "";
-            document.getElementById("formModal").classList.remove("hidden");
-        }
+    function openFormModal(med = null, prefill = {}) {
+      editingBatch = med ? med.batchNo : null;
+      purposeTouched = !!med;
+      document.getElementById("modalTitle").textContent = med ? "Update Medicine" : "Add Medicine";
+      const noteBox = document.getElementById("scanInfoBox");
+      if (prefill.note) { noteBox.textContent = prefill.note; noteBox.classList.remove("hidden"); }
+      else { noteBox.classList.add("hidden"); }
+      document.getElementById("fName").value = med ? med.name : (prefill.name || "");
+      document.getElementById("fPurpose").value = med ? (med.purpose || "") : (prefill.name ? detectPurposeJS(prefill.name) : "");
+      document.getElementById("fBatch").value = med ? med.batchNo : (prefill.batchNo || "");
+      document.getElementById("fBatch").disabled = !!med;
+      document.getElementById("scanBatchBtn").classList.toggle("hidden", !!med);
+      document.getElementById("fQty").value = med ? med.quantity : (prefill.quantity || "");
+      document.getElementById("fMfg").value = med ? med.mfgDate : (prefill.mfgDate !== undefined ? prefill.mfgDate : new Date().toISOString().slice(0, 10));
+      document.getElementById("fExp").value = med ? med.expDate : (prefill.expDate || "");
+      document.getElementById("formError").textContent = "";
+      document.getElementById("formModal").classList.remove("hidden");
+    }
 
-        function editMed(i) { openFormModal(window._meds[i]); }
-        function closeFormModal() { document.getElementById("formModal").classList.add("hidden"); }
+    function editMed(i) { openFormModal(window._meds[i]); }
+    function closeFormModal() { document.getElementById("formModal").classList.add("hidden"); }
 
-        async function saveMedicine() {
-            const errEl = document.getElementById("formError");
-            errEl.textContent = "";
-            const params = {
-                name: document.getElementById("fName").value.trim(),
-                purpose: document.getElementById("fPurpose").value.trim(),
-                batchNo: document.getElementById("fBatch").value.trim(),
-                quantity: document.getElementById("fQty").value.trim(),
-                mfgDate: document.getElementById("fMfg").value.trim(),
-                expDate: document.getElementById("fExp").value.trim()
-            };
+    async function saveMedicine() {
+      const errEl = document.getElementById("formError");
+      errEl.textContent = "";
+      const params = {
+        name: document.getElementById("fName").value.trim(),
+        purpose: document.getElementById("fPurpose").value.trim(),
+        batchNo: document.getElementById("fBatch").value.trim(),
+        quantity: document.getElementById("fQty").value.trim(),
+        mfgDate: document.getElementById("fMfg").value.trim(),
+        expDate: document.getElementById("fExp").value.trim()
+      };
+      try {
+        if (editingBatch) { params.batchNo = editingBatch; await api("/api/medicines/update", "POST", params); }
+        else { await api("/api/medicines", "POST", params); }
+        closeFormModal();
+        await loadMedicines();
+      } catch (e) { errEl.textContent = e.message; }
+    }
+
+    async function deleteMed(i) {
+      const m = window._meds[i];
+      if (!confirm(`Delete '${m.name}' (Batch: ${m.batchNo})?`)) return;
+      await api("/api/medicines/delete", "POST", { batchNo: m.batchNo });
+      await loadMedicines();
+    }
+
+    async function showAlertsModal() {
+      const data = await api("/api/alerts");
+      document.getElementById("alertReportText").textContent = data.report;
+      document.getElementById("alertModal").classList.remove("hidden");
+    }
+      async function openScanner(target) {
+      scanTarget = target;
+      document.getElementById("scanModal").classList.remove("hidden");
+      const statusEl = document.getElementById("scanStatus");
+      const video = document.getElementById("scanVideo");
+      const qrDiv = document.getElementById("qrReader");
+      statusEl.textContent = "Starting camera for QR/Barcode...";
+
+      if ("BarcodeDetector" in window) {
+        video.classList.remove("hidden"); qrDiv.classList.add("hidden");
+        try {
+          scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } } });
+          video.srcObject = scanStream;
+          await video.play();
+          const detector = new BarcodeDetector({ formats: ["qr_code", "data_matrix", "ean_13", "ean_8", "code_128", "code_39", "upc_a"] });
+          statusEl.textContent = "Point at QR/Barcode, or tap 📸 Scan Tablet Strip Photo above!";
+          scanTimer = setInterval(async () => {
             try {
-                if (editingBatch) { params.batchNo = editingBatch; await api("/api/medicines/update", "POST", parparams); }
-                else { await api("/api/medicines", "POST", params); }
-                closeFormModal();
-                await loadMedicines();
-            } catch (e) { errEl.textContent = e.message; }
+              const codes = await detector.detect(video);
+              if (codes.length > 0) handleScannedCode(codes[0].rawValue);
+            } catch (_) {}
+          }, 300);
+          return;
+        } catch (e) {
+          statusEl.textContent = "Live camera unavailable—tap 📸 Scan Tablet Strip Photo above!";
+          return;
         }
+      }
 
-        async function deleteMed(i) {
-            const m = window._meds[i];
-            if (!confirm(`Delete '${m.name}' (Batch: ${m.batchNo})?`)) return;
-            await api("/api/medicines/delete", "POST", { batchNo: m.batchNo });
-            await loadMedicines();
+      video.classList.add("hidden"); qrDiv.classList.remove("hidden");
+      try {
+        if (!window.Html5Qrcode) {
+          await new Promise((res, rej) => {
+            const s = document.createElement("script");
+            s.src = "https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js";
+            s.onload = res; s.onerror = rej;
+            document.head.appendChild(s);
+          });
         }
+        html5Scanner = new Html5Qrcode("qrReader");
+        statusEl.textContent = "Point at QR/Barcode, or tap 📸 Scan Tablet Strip Photo above!";
+        await html5Scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: 220 }, txt => handleScannedCode(txt));
+      } catch (e) {
+        statusEl.textContent = "Tap 📸 Scan Tablet Strip Photo above to read strip text!";
+      }
+    }
 
-        async function showAlertsModal() {
-            const data = await api("/api/alerts");
-            document.getElementById("alertReportText").textContent = data.report;
-            document.getElementById("alertModal").classList.remove("hidden");
+    async function closeScanner() {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+      if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+      if (html5Scanner) { try { await html5Scanner.stop(); } catch (_) {} html5Scanner = null; }
+      document.getElementById("scanModal").classList.add("hidden");
+    }
+
+    function gs1DateToIso(yymmdd, isExpiry) {
+      if (!/^\d{6}$/.test(yymmdd)) return "";
+      const y = 2000 + parseInt(yymmdd.slice(0, 2), 10);
+      const m = parseInt(yymmdd.slice(2, 4), 10);
+      let d = parseInt(yymmdd.slice(4, 6), 10);
+      if (m < 1 || m > 12) return "";
+      if (d === 0) d = isExpiry ? new Date(y, m, 0).getDate() : 1;
+      return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function parseGS1(code) {
+      let batchNo = "", mfgDate = "", expDate = "";
+      const uBatch = code.match(/[/?&]10[=/]([^/?&]+)/);
+      const uExp = code.match(/[/?&]17[=/](\d{6})/);
+      const uMfg = code.match(/[/?&]11[=/](\d{6})/);
+      if (uBatch || uExp || uMfg) {
+        if (uBatch) batchNo = decodeURIComponent(uBatch[1]);
+        if (uExp) expDate = gs1DateToIso(uExp[1], true);
+        if (uMfg) mfgDate = gs1DateToIso(uMfg[1], false);
+        return { batchNo, mfgDate, expDate };
+      }
+      const pBatch = code.match(/\(10\)([^\(]+)/);
+      const pExp = code.match(/\(17\)(\d{6})/);
+      const pMfg = code.match(/\(11\)(\d{6})/);
+      if (pBatch || pExp || pMfg) {
+        if (pBatch) batchNo = pBatch[1].trim();
+        if (pExp) expDate = gs1DateToIso(pExp[1], true);
+        if (pMfg) mfgDate = gs1DateToIso(pMfg[1], false);
+        return { batchNo, mfgDate, expDate };
+      }
+      return null;
+    }
+
+    async function handleScannedCode(raw) {
+      await closeScanner();
+      const code = (raw || "").trim();
+      if (!code) return;
+      if (scanTarget === "batch") { document.getElementById("fBatch").value = code; return; }
+
+      const parts = code.split("|");
+      if (parts.length >= 2) {
+        openFormModal(null, {
+          name: parts[0].trim(), batchNo: parts[1].trim(),
+          quantity: parts[2] ? parts[2].trim() : "",
+          mfgDate: parts[3] ? parts[3].trim() : "",
+          expDate: parts[4] ? parts[4].trim() : "",
+          note: "QR details extracted!"
+        });
+        return;
+      }
+
+      const gs1 = parseGS1(code);
+      if (gs1) {
+        const b = gs1.batchNo || code;
+        const found = window._meds.find(m => m.batchNo.toLowerCase() === b.toLowerCase());
+        if (found) {
+          document.getElementById("searchInput").value = b;
+          await loadMedicines();
+          alert(`Found: ${found.name}\nWhy taken: ${found.purpose}\nMfg: ${found.mfgDate}\nExp: ${found.expDate}\nStatus: ${found.statusMessage}`);
+          return;
         }
+        openFormModal(null, { batchNo: b, mfgDate: gs1.mfgDate, expDate: gs1.expDate, note: "GS1 QR read! Batch & dates extracted—enter Tablet Name." });
+        return;
+      }
 
-        async function openScanner(target) {
-            scanTarget = target;
-            document.getElementById("scanModal").classList.remove("hidden");
-            const statusEl = document.getElementById("scanStatus");
-            const video = document.getElementById("scanVideo");
-            const qrDiv = document.getElementById("qrReader");
-            statusEl.textContent = "Starting camera...";
+      const found = window._meds.find(m => m.batchNo.toLowerCase() === code.toLowerCase());
+      if (found) {
+        document.getElementById("searchInput").value = code;
+        await loadMedicines();
+        alert(`Found: ${found.name}\nWhy taken: ${found.purpose}\nMfg: ${found.mfgDate}\nExp: ${found.expDate}\nStatus: ${found.statusMessage}`);
+      } else {
+        openFormModal(null, { batchNo: code, mfgDate: "", expDate: "", note: `Scanned code: ${code}. Tap "📸 Scan Tablet Strip Photo" to read Name & Dates, or type them below.` });
+      }
+    }
 
-            if ("BarcodeDetector" in window) {
-                video.classList.remove("hidden");
-                qrDiv.classList.add("hidden");
-                try {
-                    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-                    video.srcObject = scanStream;
-                    await video.play();
-                    const detector = new BarcodeDetector({ formats: ["qr_code", "ean_13", "ean_8", "code_128", "code_39", "upc_a"] });
-                    statusEl.textContent = "Scanning... hold steady on barcode/QR";
-                    scanTimer = setInterval(async () => {
-                        try {
-                            const codes = await detector.detect(video);
-                            if (codes.length > 0) handleScannedCode(codes[0].rawValue);
-                        } catch (_) { }
-                    }, 300);
-                    return;
-                } catch (e) {
-                    statusEl.textContent = "Camera blocked or unavailable: " + e.message;
-                    return;
-                }
-            }
+    const MONTHS = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, sept:9, oct:10, nov:11, dec:12 };
 
-            video.classList.add("hidden");
-            qrDiv.classList.remove("hidden");
-            try {
-                if (!window.Html5Qrcode) {
-                    await new Promise((res, rej) => {
-                        const s = document.createElement("script");
-                        s.src = "https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js";
-                        s.onload = res; s.onerror = rej;
-                        document.head.appendChild(s);
-                    });
-                }
-                html5Scanner = new Html5Qrcode("qrReader");
-                statusEl.textContent = "Scanning... hold steady on barcode/QR";
-                await html5Scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: 220 }, txt => handleScannedCode(txt));
-            } catch (e) {
-                statusEl.textContent = "Camera unavailable: " + (e.message || e);
-            }
+    function parseDateStr(raw, isExpiry) {
+      const s = raw.trim().toLowerCase().replace(/[o]/g, "0");
+      let m = s.match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})$/);
+      if (m) {
+        const y = +m[1], mo = +m[2], d = +m[3];
+        if (y >= 2015 && y <= 2040 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)
+          return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      }
+      m = s.match(/^(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{2,4})$/);
+      if (m) {
+        let d = +m[1], mo = +m[2], y = +m[3]; if (y < 100) y += 2000;
+        if (y >= 2015 && y <= 2040 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)
+          return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      }
+      m = raw.trim().toLowerCase().match(/^(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*[.\-/\s]*(\d{2,4})$/i);
+      if (m) {
+        const mo = MONTHS[m[1].slice(0,3)]; let y = +m[2]; if (y < 100) y += 2000;
+        if (mo && y >= 2015 && y <= 2040) {
+          const d = isExpiry ? new Date(y, mo, 0).getDate() : 1;
+          return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
         }
-
-        async function closeScanner() {
-            if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
-            if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
-            if (html5Scanner) { try { await html5Scanner.stop(); } catch (_) { } html5Scanner = null; }
-            document.getElementById("scanModal").classList.add("hidden");
+      }
+      m = s.match(/^(\d{1,2})[.\-/](\d{2,4})$/);
+      if (m) {
+        const mo = +m[1]; let y = +m[2]; if (y < 100) y += 2000;
+        if (mo >= 1 && mo <= 12 && y >= 2015 && y <= 2040) {
+          const d = isExpiry ? new Date(y, mo, 0).getDate() : 1;
+          return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
         }
+      }
+      return "";
+    }
 
-        async function handleScannedCode(raw) {
-            await closeScanner();
-            const code = (raw || "").trim();
-            if (!code) return;
-
-            if (scanTarget === "batch") {
-                document.getElementById("fBatch").value = code;
-                return;
-            }
-
-            const parts = code.split("|");
-            if (parts.length >= 2) {
-                openFormModal(null, parts[1].trim());
-                document.getElementById("fName").value = parts[0].trim();
-                autoFillPurpose();
-                if (parts[2]) document.getElementById("fQty").value = parts[2].trim();
-                if (parts[3]) document.getElementById("fMfg").value = parts[3].trim();
-                if (parts[4]) document.getElementById("fExp").value = parts[4].trim();
-                return;
-            }
-
-            const found = window._meds.find(m => m.batchNo.toLowerCase() === code.toLowerCase());
-            if (found) {
-                document.getElementById("searchInput").value = code;
-                await loadMedicines();
-                alert(`Found: ${found.name}\nWhy taken: ${found.purpose}\nStatus: ${found.statusMessage}`);
-            } else {
-                openFormModal(null, code);
-            }
+    function parseMedicineText(text) {
+      let name = "", batchNo = "", mfgDate = "", expDate = "";
+      const lower = text.toLowerCase();
+      for (const [key] of KNOWN_MEDS) {
+        if (lower.includes(key)) {
+          const re = new RegExp(`([A-Za-z0-9\\-\\s]{0,18}${key}[A-Za-z0-9\\-\\s]{0,15})`, "i");
+          const match = text.match(re);
+          name = match ? match[1].trim().replace(/\s+/g, " ") : key.charAt(0).toUpperCase() + key.slice(1);
+          break;
         }
+      }
+      if (!name) {
+        const lines = text.split(/\n+/).map(l => l.trim()).filter(l => l.length >= 4 && /[A-Za-z]{4,}/.test(l));
+        const skip = /^(mfg|mfd|exp|expiry|batch|b\.?no|mrp|rs\.?|india|store|keep|schedule|warning|caution|dosage)/i;
+        const candidate = lines.find(l => !skip.test(l));
+        if (candidate) name = candidate.slice(0, 32);
+      }
+      const bMatch = text.match(/(?:B\.?\s*NO\.?|BATCH(?:\s*NO\.?)?|LOT)\s*[:.\-#]?\s*([A-Z0-9][A-Z0-9\-\/]{2,16})/i);
+      if (bMatch) batchNo = bMatch[1].trim();
 
-        function esc(s) {
-            return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const dateRegex = /((?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*[.\-/\s]*\d{2,4}|\d{4}[.\-/]\d{1,2}[.\-/]\d{1,2}|\d{1,2}[.\-/]\d{1,2}[.\-/]\d{2,4}|\d{1,2}[.\-/]\d{2,4})/gi;
+      const mfgMatch = text.match(/(?:MFG|MFD|MANUFACTURED?)[^A-Z0-9\n]{0,10}((?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*[.\-/\s]*\d{2,4}|[\dO]{1,4}[.\-/][\dO]{1,2}(?:[.\-/][\dO]{2,4})?)/i);
+      if (mfgMatch) mfgDate = parseDateStr(mfgMatch[1], false);
+      const expMatch = text.match(/(?:EXP|EXPIRY|USE\s*BEFORE|BEST\s*BEFORE)[^A-Z0-9\n]{0,10}((?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*[.\-/\s]*\d{2,4}|[\dO]{1,4}[.\-/][\dO]{1,2}(?:[.\-/][\dO]{2,4})?)/i);
+      if (expMatch) expDate = parseDateStr(expMatch[1], true);
+
+      if (!mfgDate || !expDate) {
+        const allDates = []; let m;
+        while ((m = dateRegex.exec(text)) !== null) {
+          const parsedStart = parseDateStr(m[1], false), parsedEnd = parseDateStr(m[1], true);
+          if (parsedStart) allDates.push({ start: parsedStart, end: parsedEnd });
         }
+        allDates.sort((a, b) => a.start.localeCompare(b.start));
+        if (allDates.length >= 2) {
+          if (!mfgDate) mfgDate = allDates[0].start;
+          if (!expDate) expDate = allDates[allDates.length - 1].end;
+        } else if (allDates.length === 1 && !expDate) {
+          expDate = allDates[0].end;
+        }
+      }
+      return { name, batchNo, mfgDate, expDate };
+    }
 
-        (async function init() {
-            if (getToken()) {
-                try { await api("/api/me"); showApp(false); } catch (_) { forceLogoutUI(); }
-            }
-        })();
-    </script>
+    function preprocessImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1400, scale = img.width > maxW ? maxW / img.width : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+          const ctx = c.getContext("2d");
+          ctx.filter = "grayscale(100%) contrast(140%)";
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(img.src); resolve(c);
+        };
+        img.onerror = reject; img.src = URL.createObjectURL(file);
+      });
+    }
+
+    async function runStripOCR(event) {
+      const file = event.target.files[0]; event.target.value = "";
+      if (!file) return;
+      const statusEl = document.getElementById("scanStatus");
+      statusEl.textContent = "Loading text scanner (first time takes ~5s)...";
+      try {
+        if (!window.Tesseract) {
+          await new Promise((res, rej) => {
+            const s = document.createElement("script");
+            s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+            s.onload = res; s.onerror = rej; document.head.appendChild(s);
+          });
+        }
+        const canvas = await preprocessImage(file);
+        statusEl.textContent = "Reading tablet name, Mfg & Exp dates...";
+        const { data: { text } } = await Tesseract.recognize(canvas, "eng", {
+          logger: m => { if (m.status === "recognizing text") statusEl.textContent = `Reading strip... ${Math.round((m.progress || 0) * 100)}%`; }
+        });
+        await closeScanner();
+        const parsed = parseMedicineText(text);
+        if (scanTarget === "batch") { if (parsed.batchNo) document.getElementById("fBatch").value = parsed.batchNo; return; }
+        openFormModal(null, {
+          name: parsed.name, batchNo: parsed.batchNo, mfgDate: parsed.mfgDate, expDate: parsed.expDate,
+          note: "Strip photo scanned! Verify the extracted Tablet Name, Mfg Date & Expiry Date below."
+        });
+      } catch (e) { statusEl.textContent = "Could not read photo clearly—try brighter light or closer shot."; }
+    }
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+
+    (async function init() {
+      if (getToken()) { try { await api("/api/me"); showApp(false); } catch (_) { forceLogoutUI(); } }
+    })();
+  </script>
 </body>
-
 </html>
